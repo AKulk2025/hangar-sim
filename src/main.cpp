@@ -4,9 +4,12 @@
 #include <queue>
 #include <algorithm>
 
-const int N = 1000000;
+const int NUM_AIRCRAFT = 1000000;
+const double ARRIVAL_RATE = 1.6;
+const double SERVICE_RATE = 1.0;
+const int NUM_BAYS = 2;
 
-enum class eventType
+enum class EventType
 {
     ARRIVAL,
     FINISH
@@ -17,7 +20,7 @@ enum class eventType
 struct Event
 {
     double time;
-    eventType type;
+    EventType type;
 
     bool operator>(const Event &other) const
     {
@@ -28,7 +31,7 @@ struct Event
 int main()
 {
     double sim_time = 0.0;
-    bool bay_busy = false;
+    int bay_busy = 0;
     int arrived = 0;
     int served = 0;
     double total_wait = 0.0;
@@ -40,37 +43,36 @@ int main()
     std::priority_queue<Event, std::vector<Event>, std::greater<Event>> eventList;
 
     std::mt19937 rng(42);
-    std::exponential_distribution<double> gap(0.8);
-    std::exponential_distribution<double> gap2(1.0);
+    std::exponential_distribution<double> gap(ARRIVAL_RATE);
+    std::exponential_distribution<double> gap2(SERVICE_RATE);
 
-    eventList.push({gap(rng), eventType::ARRIVAL});
+    eventList.push({gap(rng), EventType::ARRIVAL});
 
 
     // Simulation
-    while (served < N)
+    while (served < NUM_AIRCRAFT)
     {
         Event curr_event = eventList.top();
         eventList.pop();
         sim_time = curr_event.time;
 
-        if (curr_event.type == eventType::ARRIVAL)
+        if (curr_event.type == EventType::ARRIVAL)
         {
 
-            if (!bay_busy)
+            if (bay_busy < NUM_BAYS)
             {
-                bay_busy = true;
-                eventList.push({sim_time + gap2(rng), eventType::FINISH});
+                bay_busy++;
+                eventList.push({sim_time + gap2(rng), EventType::FINISH});
             }
             else {
                 waiting.push(sim_time);
             }
 
-            // std::cout << "arrival: " << sim_time << "\n";
             arrived++;
 
-            if (arrived < N)
+            if (arrived < NUM_AIRCRAFT)
             {
-                eventList.push({sim_time + gap(rng), eventType::ARRIVAL});
+                eventList.push({sim_time + gap(rng), EventType::ARRIVAL});
             }
         }
 
@@ -80,16 +82,16 @@ int main()
             if(!waiting.empty()) {
                 double arrived_at = waiting.front(); waiting.pop();
                 total_wait += sim_time - arrived_at;
-                eventList.push({sim_time + gap2(rng), eventType::FINISH});
+                eventList.push({sim_time + gap2(rng), EventType::FINISH});
             }
             else {
-                bay_busy = false;
+                bay_busy-=1;
             }
             // std::cout << "departure: " << sim_time << "\n";
         }
     }
 
-    double avg_wait_time = total_wait / N;
+    double avg_wait_time = total_wait / NUM_AIRCRAFT;
     std::cout << "avg wait time: " << avg_wait_time << "\n";
 
 }
