@@ -1,8 +1,4 @@
-#include <random>
 #include <iostream>
-#include <vector>
-#include <queue>
-#include <algorithm>
 #include "simulator.hpp"
 
 int main()
