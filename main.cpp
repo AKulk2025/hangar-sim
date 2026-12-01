@@ -4,6 +4,8 @@
 #include <queue>
 #include <algorithm>
 
+const int N = 1000000;
+
 struct Airplane
 {
     double arrival_time;
@@ -50,7 +52,7 @@ int main()
 
     eventList.push({gap(rng), eventType::ARRIVAL});
 
-    while (arrived < 10)
+    while (served < N)
     {
         eventList.pop();
         Event curr_event = eventList.top();
@@ -58,16 +60,26 @@ int main()
 
         if (curr_event.type == eventType::ARRIVAL)
         {
-            bay_busy = true;
-            std::cout << "arrival: " << sim_time << "\n";
 
+            if (!bay_busy)
+            {
+                bay_busy = true;
+                eventList.push(sim_time + gap2(rng), eventType::FINISH);
+            }
+
+            std::cout << "arrival: " << sim_time << "\n";
             arrived++;
+
+            if (arrived < N)
+            {
+                eventList.push({sim_time + gap(rng), eventType::ARRIVAL});
+            }
         }
+
         else
         {
             std::cout << "departure: " << sim_time << "\n";
             served++;
         }
-        eventList.push({sim_time + gap(rng), eventType::ARRIVAL});
     }
 }
