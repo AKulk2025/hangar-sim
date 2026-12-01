@@ -1,3 +1,3 @@
 # flight-sim
 
-C++ projectile simulator (work in progress).
+C++ hangar simulator (work in progress).
