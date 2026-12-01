@@ -20,11 +20,7 @@ int main()
 
     std::vector<Airplane> planes_list;
     double bay_free_at = 0.0;
-
     double prev_arrival = 0.0;
-
-    
-    
 
     std::mt19937 rng(42);
     std::exponential_distribution<double> gap(0.8);
