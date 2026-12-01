@@ -4,19 +4,7 @@
 #include <queue>
 #include <algorithm>
 
-const int N = 100000;
-
-struct Airplane
-{
-    double arrival_time;
-    double repair_duration;
-    double start_time = 0.0;
-
-    double wait_time()
-    {
-        return start_time - arrival_time;
-    }
-};
+const int N = 1000000;
 
 enum class eventType
 {
@@ -24,6 +12,8 @@ enum class eventType
     FINISH
 };
 
+
+// Event construction
 struct Event
 {
     double time;
@@ -43,7 +33,10 @@ int main()
     int served = 0;
     double total_wait = 0.0;
 
+    // Waiting list (for arrivals that haven't gotten serviced yet)
     std::queue<double> waiting;
+
+    // Queue to track all arrivals and leaves
     std::priority_queue<Event, std::vector<Event>, std::greater<Event>> eventList;
 
     std::mt19937 rng(42);
@@ -52,6 +45,8 @@ int main()
 
     eventList.push({gap(rng), eventType::ARRIVAL});
 
+
+    // Simulation
     while (served < N)
     {
         Event curr_event = eventList.top();
@@ -70,7 +65,7 @@ int main()
                 waiting.push(sim_time);
             }
 
-            std::cout << "arrival: " << sim_time << "\n";
+            // std::cout << "arrival: " << sim_time << "\n";
             arrived++;
 
             if (arrived < N)
