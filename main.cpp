@@ -4,7 +4,7 @@
 #include <queue>
 #include <algorithm>
 
-const int N = 1000000;
+const int N = 100000;
 
 struct Airplane
 {
@@ -54,8 +54,8 @@ int main()
 
     while (served < N)
     {
-        eventList.pop();
         Event curr_event = eventList.top();
+        eventList.pop();
         sim_time = curr_event.time;
 
         if (curr_event.type == eventType::ARRIVAL)
@@ -64,7 +64,10 @@ int main()
             if (!bay_busy)
             {
                 bay_busy = true;
-                eventList.push(sim_time + gap2(rng), eventType::FINISH);
+                eventList.push({sim_time + gap2(rng), eventType::FINISH});
+            }
+            else {
+                waiting.push(sim_time);
             }
 
             std::cout << "arrival: " << sim_time << "\n";
@@ -78,8 +81,20 @@ int main()
 
         else
         {
-            std::cout << "departure: " << sim_time << "\n";
             served++;
+            if(!waiting.empty()) {
+                double arrived_at = waiting.front(); waiting.pop();
+                total_wait += sim_time - arrived_at;
+                eventList.push({sim_time + gap2(rng), eventType::FINISH});
+            }
+            else {
+                bay_busy = false;
+            }
+            // std::cout << "departure: " << sim_time << "\n";
         }
     }
+
+    double avg_wait_time = total_wait / N;
+    std::cout << "avg wait time: " << avg_wait_time << "\n";
+
 }
