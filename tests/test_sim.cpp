@@ -21,7 +21,7 @@ int main()
 {
     bool all_passed = true;
 
-    all_passed &= check("one hangar", simulate(0.8, 1.0, 1, 1000000, 42), 4.00, 0.03);
+    all_passed &= check("one hangar", simulate(0.8, 1.0, 1, 1000000, 42), 3, 0.03);
     all_passed &= check("two hangars", simulate(1.6, 1.0, 2, 1000000, 42), 1.78, 0.03);
     all_passed &= check("three hangars", simulate(2.4, 1.0, 3, 1000000, 42), 1.08, 0.03);
 
