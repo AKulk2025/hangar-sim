@@ -1,4 +1,5 @@
 # hangar-sim
+![CI](https://github.com/AKulk2025/hangar-sim/actions/workflows/ci.yml/badge.svg)
 
 A C++ discrete-event simulation of aircraft arriving at a maintenance hangar. Aircraft arrive at random times, queue for a repair bay, and are served one at a time. The simulator measures average wait.
 
