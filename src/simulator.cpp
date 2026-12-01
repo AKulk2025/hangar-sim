@@ -79,7 +79,7 @@ double simulate(double arrival_rate, double service_rate, int num_bays, int num_
             {
                 bay_busy -= 1;
             }
-            // std::cout << "departure: " << sim_time << "\n";
+
         }
     }
 

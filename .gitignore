@@ -1,4 +1,6 @@
 hangar
 test_sim
 build/
-*.o
+*.obuild/
+hangar
+sim
